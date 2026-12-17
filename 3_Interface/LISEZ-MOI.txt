@@ -1,0 +1,101 @@
+PROJET CL02 - Partie 3 : interface "HCOP Control Room" (Dash, en localhost)
+==========================================================================
+
+GUIDE COMPLET, fonction par fonction, avec captures et mesures :
+  README.md (dans ce dossier) ou Guide_interface.pdf (à la racine du projet).
+
+INSTALLATION (une seule fois)
+  Spyder refuse "%pip install" dans sa console. Coller plutôt ces 2 lignes dans la console Spyder :
+      import sys, subprocess
+      subprocess.run([sys.executable, "-m", "pip", "install", "dash"])
+  (installe dash dans le Python utilisé par Spyder ; plotly vient avec dash ;
+   gurobipy est déjà installé pour la partie 1)
+  Puis redémarrer le noyau (Consoles > Redémarrer le noyau) avant de lancer app.py.
+
+LANCER
+  1. Ouvrir 3_Interface\app.py dans Spyder, F5
+  2. Le navigateur s'ouvre sur http://127.0.0.1:8050
+  3. Pour arrêter : Ctrl+C dans la console Spyder (ou redémarrer le noyau)
+  Si le port est déjà pris (interface déjà lancée) : redémarrer le noyau Spyder, puis F5.
+
+CE QUE FAIT L'INTERFACE
+  - Choix de l'instance (6p_2r à 100p_5r) : l'entrepôt s'affiche aussitôt
+    (grille, pods avec leur niveau de stock, station, robots) + chiffres clés de l'instance.
+  - Choix du mode :
+      Gurobi : méthode exacte, limite de temps au choix (10 s à 1 h). Proposé jusqu'à 40 pods.
+      ALTS   : métaheuristique, paramètres de l'article modifiables (runs, itérations, tabou, P, rho).
+      Duel   : ALTS d'abord, puis Gurobi une fois ALTS terminé (jamais en même temps :
+               chaque moteur a tout le processeur), puis comparaison et verdict.
+  - Pendant le calcul : la meilleure solution trouvée s'affiche en direct dans l'entrepôt
+    (pods choisis, couleur = robot, chiffre = rang dans la tournée) ; courbe de convergence
+    (et borne inférieure de Gurobi) ; journal des améliorations ; compteurs.
+  - À la fin : replay animé du meilleur planning (robots qui vont chercher les pods,
+    file d'attente et picking à la station, articles prélevés), avec lecture / pause
+    (ou barre d'espace), vitesse x0.5 à x10, aller à la fin et curseur de temps ;
+    diagramme de Gantt robots + préparateur.
+  - Clic sur un pod : robot, rang dans sa tournée, horaires (départ, prise, arrivée),
+    attente à la station et picking. Le pod est entouré dans les deux vues (utile en Duel).
+    En mode Duel, les deux replays sont synchronisés côte à côte.
+  - Courbe de convergence (échelle log), deux affichages au choix :
+      Deux échelles    : chaque moteur a son propre axe de temps sous la courbe ;
+                         les deux trajectoires occupent toute la largeur et se superposent.
+      Échelle commune  : un seul axe, le vrai temps de chaque moteur depuis son démarrage.
+  - Verdict : notre résultat face à l'article (moyenne ALTS sur 10 runs, Gurobi limité à 1 h),
+    avec l'écart en %. Pour 6p, 8p et 15p (absentes de l'article) : face à l'optimum prouvé.
+    La carte Gurobi affiche en direct la borne inférieure et le gap.
+  - ALTS · apprentissage de la roulette : poids de N1 et N2 (formule 23) au fil des itérations.
+  - ALTS · dispersion des runs : meilleur makespan de chaque run, moyenne, écart-type.
+  - Historique : liste des calculs passés (dossier runs\) ; OUVRIR les réaffiche sans rien relancer.
+    Les calculs faits avant cette version n'ont pas le graphique de la roulette.
+  - Bouton "Exporter" (panneau Moteurs) : résultats et plannings en CSV (zip, séparateur ;
+    pour Excel), entrepôt et graphiques en PNG.
+  - Onglet "Résultats de la campagne" : les 13 instances calculées sur le PC (tableau_recap.csv),
+    comparées à l'article ; chiffres clés, graphiques makespan et temps, tableau, à retenir.
+    Son bouton "Exporter" donne le tableau (CSV) et les graphiques (PNG).
+  - Panneau "Intégration continue" : lance les tests automatiques (bouton LANCER LES TESTS).
+
+FICHIERS
+  app.py           L'interface (mise en page, rafraîchissement, graphiques)
+  moteur.py        Lance Gurobi et ALTS dans des processus séparés et lit leur suivi en direct
+  runner_alts.py   Lance alts.py avec un suivi de progression (sans modifier l'algorithme)
+  assets\          Style (style.css) et vue animée de l'entrepôt (entrepot.js, canvas)
+  tests\           Tests automatiques (unittest) : données, ALTS, Gurobi, interface
+  runs\            Créé automatiquement : un dossier par lancement (paramètres, suivi,
+                   résultats Gurobi). Les résultats officiels des parties 1 et 2 ne sont
+                   jamais modifiés par l'interface.
+
+LIEN AVEC LES PARTIES 1 ET 2 (ajouts faits pour l'interface, sans changer modèle ni algorithme)
+  - modele_hcop.py : limite de temps possible en 2e argument (python modele_hcop.py 20p_3r 60),
+    dossier de sortie et suivi en direct activés seulement quand l'interface le demande.
+  - alts.py : paramètres facultatifs "suivi" (progression) et "suivi_alns" (poids de la
+    roulette) dans alts(). Ils lisent l'état de l'algorithme sans le modifier (vérifié par les tests).
+  Lancés seuls (F5), les deux codes se comportent exactement comme avant.
+
+INTÉGRATION CONTINUE (CI)
+  Les tests :  python -m unittest discover -s tests -v   (depuis ce dossier)
+    1. Données   : 13 instances lisibles, temps de trajet = distance de Manhattan, stock suffisant
+    2. ALTS      : décodage exhaustif sur 6p = optimum 16,5 ; ALTS retrouve 18,3 sur 8p ;
+                   plannings faisables ; les suivis ne changent pas le résultat
+    3. Gurobi    : 6p_2r résolu à l'optimum (16,5) et planning faisable (ignoré si gurobipy absent)
+    4. Interface : l'application se construit ; conversion des plannings correcte ;
+                   lecture d'un calcul passé (historique) ; lecture de la campagne du PC
+  GitHub Actions : ..\.github\workflows\ci.yml relance ces tests à chaque push sur GitHub.
+  Le fichier gurobi.lic est exclu du dépôt (.gitignore).
+
+LIMITES CONNUES
+  - Gurobi demande la licence académique de ce PC. Sur une autre machine sans licence,
+    Gurobi n'est proposé que sur 6p_2r et 8p_2r (licence restreinte de pip, 2 000 variables) ;
+    l'interface l'indique sur la fiche de l'instance. Le mode ALTS fonctionne partout.
+  - Au-delà de 40 pods, Gurobi n'est pas proposé (mémoire insuffisante, comme dans l'article).
+  - Pendant le calcul, l'entrepôt montre la meilleure solution trouvée (affectation des pods
+    aux robots), pas un mouvement réel : les robots ne bougent que dans le replay final,
+    qui rejoue exactement les dates du meilleur planning.
+
+HYPOTHÈSE SIMPLIFICATRICE (à dire en soutenance)
+  Les robots ne ramènent pas les pods : c'est normal, c'est le modèle de l'article.
+  Un robot apporte son pod à la station, le dépose et repart aussitôt vers sa mission suivante.
+  Le pod attend dans la file, puis le préparateur le traite. Le retour du pod en stockage après
+  le picking n'est pas modélisé (hypothèse de l'article, reprise dans notre MIP et dans ALTS) :
+  dans le replay, un pod traité réapparaît à sa place avec un ✓, sans robot pour le ramener.
+  Piste d'amélioration : modéliser ce retour (le robot ramène le pod avant sa mission suivante,
+  ou un autre robot s'en charge), ce qui allongerait les tournées et donc le makespan.

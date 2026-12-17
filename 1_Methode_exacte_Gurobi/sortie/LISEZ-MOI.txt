@@ -1,0 +1,14 @@
+RÉSULTATS DE LA MÉTHODE EXACTE (Gurobi) - campagne du 12/11/2026 sur le PC fixe
+================================================================================
+  resultats_gurobi.csv      Une ligne par instance : variables, contraintes, makespan,
+                            borne inférieure, gap (formule de l'article), temps, nœuds, statut.
+                            Séparateur ";" et virgule décimale : s'ouvre directement dans Excel.
+  resultat_<instance>.txt   Solution détaillée : séquence de chaque robot, ordre du préparateur,
+                            dates d'arrivée et de picking de chaque pod.
+  log_<instance>.txt        Journal complet de Gurobi (presolve, relaxation à la racine,
+                            évolution de la solution et de la borne, nœuds explorés).
+
+Instances : 6p, 8p, 10p, 15p (optimum prouvé) ; 20p, 30p, 40p (arrêt à la limite d'1 h).
+50p et plus : non lancées (mémoire insuffisante, comme dans l'article).
+Analyse détaillée instance par instance : ..\LISEZ-MOI.txt
+Chaque nouveau lancement de modele_hcop.py AJOUTE une ligne au CSV (supprimer les doublons).

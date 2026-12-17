@@ -1,0 +1,14 @@
+﻿instance;echelle;gurobi_makespan;gurobi_borne_inf;gurobi_gap_UB_%;gurobi_gap_LB_%;gurobi_temps_s;gurobi_statut;gurobi_article;alts_moyenne;alts_meilleur;alts_pire;alts_ecart_type;alts_temps_run_s;alts_reference;ecart_alts_ref_%;ecart_meilleur_alts_ref_%;ecart_alts_gurobi_%
+6p_2r;validation;16,5;16,5;0,0;0,0;2,16;optimal;16,5;16,5;16,5;16,5;0,0;0,38;16,5;0,0;0,0;0,0
+8p_2r;validation;18,3;18,3;0,0;0,0;3,11;optimal;18,3;18,3;18,3;18,3;0,0;0,41;18,3;0,0;0,0;0,0
+10p_2r;Scale 1;20,4;20,4;0,0;0,0;5,64;optimal;20,4;20,4;20,4;20,4;0,0;0,66;20,4;0,0;0,0;0,0
+15p_2r;validation;27,3;27,3;0,0;0,0;990,62;optimal;27,3;27,3;27,3;27,3;0,0;0,76;27,3;0,0;0,0;0,0
+20p_3r;Scale 2;49,2;17,0;65,45;189,41;3600,46;limite de temps;55,8;46,38;45,9;47,7;0,7;2,65;45,9;1,05;0,0;-5,73
+30p_4r;Scale 3;93,6;20,0;78,63;368,0;3604,17;limite de temps;93,89;69,15;67,8;72,0;1,35;6,48;69,33;-0,26;-2,21;-26,12
+40p_4r;Scale 4;127,5;20,0;84,31;537,5;3604,35;limite de temps;132,89;96,39;92,7;102,0;2,66;8,31;93,81;2,75;-1,18;-24,4
+50p_4r;Scale 5;;;;;;non lancé (mémoire);out of memory;140,61;137,1;143,7;1,74;13,16;139,5;0,8;-1,72;
+60p_4r;Scale 6;;;;;;non lancé (mémoire);out of memory;221,82;212,7;231,6;5,48;15,41;217,23;2,11;-2,09;
+70p_4r;Scale 7;;;;;;non lancé (mémoire);out of memory;221,67;216,0;228,6;4,77;18,19;216,54;2,37;-0,25;
+80p_5r;Scale 8;;;;;;non lancé (mémoire);out of memory;186,99;183,0;189,9;2,66;18,08;181,26;3,16;0,96;
+90p_5r;Scale 9;;;;;;non lancé (mémoire);out of memory;241,41;228,6;253,8;8,08;25,25;236,28;2,17;-3,25;
+100p_5r;Scale 10;;;;;;non lancé (mémoire);out of memory;322,98;303,3;340,8;9,32;27,99;311,67;3,63;-2,69;

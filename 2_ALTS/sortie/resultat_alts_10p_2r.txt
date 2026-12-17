@@ -1,0 +1,19 @@
+
+=================== RÉSULTAT ALTS ===================
+Instance         : 10p_2r | 10 runs de 500 x 50
+Makespan par run : 20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4, 20.4
+Makespan moyen   : 20.4
+Meilleur / pire  : 20.4 / 20.4
+Variance         : 0.0 | écart-type : 0.0
+Temps moyen      : 0.7 s par run
+Référence        : 20.4 (ALTS dans l'article)
+Écart moyenne / référence : 0.0 %
+
+Meilleure solution (run 1 ) :
+  Robot 0 : pods [1, 3]
+  Robot 1 : pods [5, 0, 4]
+  Pod   5 : arrive à    6.0 | picking de    6.0 à    9.0
+  Pod   1 : arrive à    9.0 | picking de    9.0 à   12.6
+  Pod   0 : arrive à   12.0 | picking de   12.6 à   15.6
+  Pod   3 : arrive à   18.0 | picking de   18.0 à   19.8
+  Pod   4 : arrive à   18.0 | picking de   19.8 à   20.4

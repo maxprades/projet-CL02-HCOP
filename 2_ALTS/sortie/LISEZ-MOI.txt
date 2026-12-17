@@ -1,0 +1,11 @@
+RÉSULTATS D'ALTS - campagne du 10/12/2026 sur le PC fixe (13 instances, ~23 min)
+================================================================================
+  resultats_alts.csv            Une ligne par instance : nombre de runs, makespan moyen,
+                                meilleur, pire, variance, écart-type, temps moyen par run,
+                                référence (article ou optimum Gurobi) et écart en %.
+                                Séparateur ";" et virgule décimale : s'ouvre dans Excel.
+  resultat_alts_<instance>.txt  Les 10 makespans + le planning de la meilleure solution
+                                (pods de chaque robot, arrivée et picking de chaque pod).
+
+Chaque nouveau lancement d'alts.py AJOUTE des lignes au CSV (supprimer les doublons).
+Tableau récapitulatif ALTS / Gurobi / article : ..\..\LISEZ-MOI.txt (partie 4).

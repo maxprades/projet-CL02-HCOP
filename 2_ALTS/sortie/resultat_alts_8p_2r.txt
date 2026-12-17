@@ -1,0 +1,19 @@
+
+=================== RÉSULTAT ALTS ===================
+Instance         : 8p_2r | 10 runs de 500 x 50
+Makespan par run : 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3
+Makespan moyen   : 18.3
+Meilleur / pire  : 18.3 / 18.3
+Variance         : 0.0 | écart-type : 0.0
+Temps moyen      : 0.4 s par run
+Référence        : 18.3 (optimum Gurobi, instance hors article)
+Écart moyenne / référence : 0.0 %
+
+Meilleure solution (run 1 ) :
+  Robot 0 : pods [3, 0, 7]
+  Robot 1 : pods [4, 6]
+  Pod   3 : arrive à    4.5 | picking de    4.5 à    8.4
+  Pod   4 : arrive à    7.5 | picking de    8.4 à   11.4
+  Pod   0 : arrive à   12.0 | picking de   12.0 à   15.6
+  Pod   7 : arrive à   16.5 | picking de   16.5 à   17.7
+  Pod   6 : arrive à   18.0 | picking de   18.0 à   18.3

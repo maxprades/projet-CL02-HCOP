@@ -1,0 +1,65 @@
+PROJET CL02 - Partie 2 : métaheuristique ALTS
+==============================================
+
+CONTENU
+  alts.py               Le code ALTS complet (décodage + recherche tabou + ALNS)
+  verifier_decodage.py  Vérifie le décodage sur 6p et 8p (test de toutes les listes)
+  instances\            Les 13 instances des auteurs (JSON)
+  sortie\               Créé au premier lancement : resultats_alts.csv (une ligne par instance)
+
+Pas besoin de Gurobi ni de licence : seulement Python.
+
+LANCER
+  1. Ouvrir alts.py dans Spyder
+  2. F5 -> ALTS tourne sur les 13 instances à la suite (10 runs chacune),
+     puis affiche un bilan : moyenne, meilleur, référence, écart, temps.
+     Durée totale : de l'ordre de 15 à 30 min sur le PC.
+  Pour une seule instance : ligne INSTANCES = ["20p_3r"]
+  Résultats : sortie\resultats_alts.csv (une ligne par instance)
+              sortie\resultat_alts_<instance>.txt (détail des runs + planning)
+  Vérification du décodage : ouvrir verifier_decodage.py, F5 (quelques secondes).
+
+STRUCTURE DE alts.py (5 parties)
+  1. Lecture de l'instance
+  2. Décodage en 4 étapes : liste de pods -> pods choisis -> robots -> préparateur -> makespan
+  3. Les deux voisinages : N1 (échange de 2 pods) et N2 (échange de 2 blocs de 2 pods)
+  4. ALTS (algorithme 1 de l'article) : roulette ALNS, liste tabou, pénalité long terme, aspiration
+  5. Programme principal : 10 runs et enregistrement des résultats
+
+PARAMÈTRES (ceux de l'article)
+  500 x 50 itérations = 25 000 évaluations par run
+  durée tabou entre 4 et 20, pénalité P = 0,1, rho = 0,5
+
+INSTANCES ET RÉFÉRENCES (moyenne ALTS sur 10 runs, tableau IX de l'article)
+  Instance   Échelle     Référence (article)
+  10p_2r     Scale 1     20,40
+  20p_3r     Scale 2     45,90
+  30p_4r     Scale 3     69,33
+  40p_4r     Scale 4     93,81
+  50p_4r     Scale 5     139,50
+  60p_4r     Scale 6     217,23
+  70p_4r     Scale 7     216,54
+  80p_5r     Scale 8     181,26
+  90p_5r     Scale 9     236,28
+  100p_5r    Scale 10    311,67
+  + 6p_2r, 8p_2r, 15p_2r (validation : optimum Gurobi 16,5 / 18,3 / 27,3)
+
+RÉSULTATS OBTENUS (campagne du 10/12/2026, PC fixe, 10 runs par instance)
+  Instance    Moyenne  Meilleur    Pire  Écart-type  Temps/run  Référence    Écart
+  6p_2r          16,5      16,5    16,5         0,0     0,38 s       16,5    0,0 %
+  8p_2r          18,3      18,3    18,3         0,0     0,41 s       18,3    0,0 %
+  10p_2r         20,4      20,4    20,4         0,0     0,66 s       20,4    0,0 %
+  15p_2r         27,3      27,3    27,3         0,0     0,76 s       27,3    0,0 %
+  20p_3r        46,38      45,9    47,7         0,7     2,65 s       45,9  +1,05 %
+  30p_4r        69,15      67,8    72,0        1,35     6,48 s      69,33  -0,26 %
+  40p_4r        96,39      92,7   102,0        2,66     8,31 s      93,81  +2,75 %
+  50p_4r       140,61     137,1   143,7        1,74    13,16 s      139,5   +0,8 %
+  60p_4r       221,82     212,7   231,6        5,48    15,41 s     217,23  +2,11 %
+  70p_4r       221,67     216,0   228,6        4,77    18,19 s     216,54  +2,37 %
+  80p_5r       186,99     183,0   189,9        2,66    18,08 s     181,26  +3,16 %
+  90p_5r       241,41     228,6   253,8        8,08    25,25 s     236,28  +2,17 %
+  100p_5r      322,98     303,3   340,8        9,32    27,99 s     311,67  +3,63 %
+  Durée totale de la campagne : 23 min.
+  -> optimum Gurobi retrouvé à chaque run sur 6p à 15p ;
+     moyenne à -0,3 % / +3,6 % de l'article sur les 10 échelles ;
+     variance plus forte que l'article sur les grandes instances (à discuter dans le rapport).

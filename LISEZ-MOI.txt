@@ -1,0 +1,179 @@
+PROJET CL02 (UTT) - Zhao et al. (2024), picking en entrepôt avec collaboration humain-robot
+==========================================================================================
+Note de passation - état au 10/12/2026. Rendu du dossier : vendredi 18 décembre 2026.
+
+1. LE PROJET EN BREF
+--------------------
+Article : Zhao et al., "Order Picking Optimization in Smart Warehouses With Human-Robot
+Collaboration", IEEE Internet of Things Journal, 2024.
+
+Problème (HCOP) : dans un entrepôt robotisé (RMFS), des robots apportent des étagères mobiles
+("pods") à une station où un préparateur prélève les articles des commandes. On décide à la fois :
+  - quels pods utiliser (sélection),
+  - quel robot va chercher quel pod et dans quel ordre (ordonnancement des robots),
+  - dans quel ordre le préparateur traite les pods (séquence de picking).
+Objectif : minimiser le makespan (date de fin du dernier prélèvement).
+
+Attendus de l'UV (40 % de la note) :
+  - modéliser et résoudre sous solveur (méthode exacte)       -> 1_Methode_exacte_Gurobi  FAIT
+  - coder une méthode approchée de l'article                   -> 2_ALTS                   FAIT
+  - interface (Dash en localhost, demandée par le prof) + CI   -> 3_Interface              FAIT
+  - rapport PDF (20 pages MAXIMUM), PowerPoint, deux soutenances -> voir partie 6
+
+2. ORGANISATION DU DOSSIER
+--------------------------
+  1_Methode_exacte_Gurobi\   Modèle MIP de l'article (Python + Gurobi) et résultats de la campagne
+  2_ALTS\                    Métaheuristique ALTS de l'article (Python seul) et résultats
+  3_Interface\               Interface "HCOP Control Room" : Gurobi / ALTS / Duel, entrepôt en
+                             direct, replay animé, comparaison à l'article, analyse d'ALTS,
+                             historique, export, onglet Résultats, tests automatiques.
+                             Guide complet : 3_Interface\README.md (ou Guide_interface.pdf)
+  4_Captures_interface\      21 captures de l'interface (calculs réels du PC), à reprendre
+                             dans le rapport et la présentation ; index dans son LISEZ-MOI.txt
+  Guide_interface.pdf        Le guide de l'interface avec toutes les captures (lisible sur le Drive)
+  README.md                  Page d'accueil du dépôt GitHub (présentation, installation, résultats)
+  .github\workflows\ci.yml   Intégration continue GitHub Actions (tests à chaque push)
+  requirements.txt           Dépendances Python (dash, plotly, gurobipy)
+  Article\                   L'article en PDF et la correspondance fichiers / échelles
+  tableau_recap.csv          Tableau récapitulatif Gurobi / ALTS / article (s'ouvre dans Excel)
+Chaque dossier a son propre LISEZ-MOI.txt avec le détail.
+
+Tous les résultats proviennent du même PC fixe :
+Ryzen 7 7700X (16 threads), 32 Go DDR5, Windows 11, Python 3.12 (Spyder), Gurobi 14.0.0.
+
+3. LANCER LE CODE
+-----------------
+Prérequis : Python 3 (Spyder conseillé). Gurobi seulement pour la partie 1 :
+  pip install gurobipy  +  licence académique (fichier gurobi.lic, voir 1_Methode_exacte_Gurobi).
+  - Gurobi : ouvrir 1_Methode_exacte_Gurobi\modele_hcop.py, choisir l'instance (ligne 48), F5.
+             Attention : au-delà de 15 pods, chaque instance tourne 1 h.
+  - ALTS   : ouvrir 2_ALTS\alts.py, F5 -> les 13 instances à la suite (~23 min au total).
+  - Interface : installer dash une fois (voir 3_Interface\LISEZ-MOI.txt), puis ouvrir 3_Interface\app.py, F5
+                -> navigateur sur http://127.0.0.1:8050. Mode d'emploi complet, fonction par fonction,
+                avec captures et mesures : Guide_interface.pdf (ou 3_Interface\README.md).
+  Données : 13 instances JSON des auteurs (GitHub Zhao-Ziyan/G2P-Smart-Warehouse), copiées
+  dans les dossiers "instances" de chaque partie.
+
+4. TABLEAU RÉCAPITULATIF (Gurobi : 12/11/2026, 6p à 10p le 10/12/2026 ; ALTS : 10/12/2026)
+-----------------------------------------------------------------------------------------
+  Instance Échelle    Gurobi    LB  Gap/UB  Temps G.   ALTS moy  Meill.     σ  t/run  Réf. art.   Écart Meill/art ALTS/Gur.
+  ---------------------------------------------------------------------------------------------------------------------------
+  6p_2r    valid.       16,5  16,5   0,0 %     2,2 s      16,50    16,5  0,00  0,4 s       16,5   0,0 %    +0,0 %     0,0 %
+  8p_2r    valid.       18,3  18,3   0,0 %     3,1 s      18,30    18,3  0,00  0,4 s       18,3   0,0 %    +0,0 %     0,0 %
+  10p_2r   Scale 1      20,4  20,4   0,0 %     5,6 s      20,40    20,4  0,00  0,7 s       20,4   0,0 %    +0,0 %     0,0 %
+  15p_2r   valid.       27,3  27,3   0,0 %     991 s      27,30    27,3  0,00  0,8 s       27,3   0,0 %    +0,0 %     0,0 %
+  20p_3r   Scale 2      49,2  17,0  65,4 %   3 600 s      46,38    45,9  0,70  2,6 s       45,9  +1,1 %    +0,0 %    -5,7 %
+  30p_4r   Scale 3      93,6  20,0  78,6 %   3 604 s      69,15    67,8  1,35  6,5 s      69,33  -0,3 %    -2,2 %   -26,1 %
+  40p_4r   Scale 4     127,5  20,0  84,3 %   3 604 s      96,39    92,7  2,66  8,3 s      93,81  +2,8 %    -1,2 %   -24,4 %
+  50p_4r   Scale 5               non lancé (mémoire)     140,61   137,1  1,74 13,2 s      139,5  +0,8 %    -1,7 %         -
+  60p_4r   Scale 6               non lancé (mémoire)     221,82   212,7  5,48 15,4 s     217,23  +2,1 %    -2,1 %         -
+  70p_4r   Scale 7               non lancé (mémoire)     221,67   216,0  4,77 18,2 s     216,54  +2,4 %    -0,2 %         -
+  80p_5r   Scale 8               non lancé (mémoire)     186,99   183,0  2,66 18,1 s     181,26  +3,2 %    +1,0 %         -
+  90p_5r   Scale 9               non lancé (mémoire)     241,41   228,6  8,08 25,2 s     236,28  +2,2 %    -3,3 %         -
+  100p_5r  Scale 10              non lancé (mémoire)     322,98   303,3  9,32 28,0 s     311,67  +3,6 %    -2,7 %         -
+  Gurobi  = makespan trouvé en 1 h max (TimeLimit 3600 s) ; LB = borne inférieure ; Gap/UB = (UB-LB)/UB
+  Gurobi 6p, 8p et 10p : mesures du 10/12/2026 (même séance, PC sans autre tâche)
+  ALTS    = 10 runs de 500 x 50 évaluations ; moyenne, meilleur, écart-type σ, temps moyen par run
+  Réf. art. = moyenne ALTS de l'article (tableau IX) ; pour 6p, 8p, 15p : optimum Gurobi
+  Écart   = (ALTS moyen - Réf. art.) / Réf. art.  -> la comparaison principale (moyenne contre moyenne)
+  Meill./art. = (meilleur run ALTS - Réf. art.) / Réf. art.  -> en complément : nos meilleurs runs
+            battent la moyenne de l'article sur 7 instances (jusqu'à -3,3 % sur 90p)
+  ALTS/Gur. = (ALTS moyen - Gurobi) / Gurobi
+  Gurobi de l'article (1 h) : 10p 20,40 optimal | 20p 55,80 | 30p 93,89 | 40p 132,89 | 50p+ out of memory
+
+  Version Excel de ce tableau (avec en plus le gap du cours (UB-LB)/LB) : tableau_recap.csv
+  Fichiers sources : 1_Methode_exacte_Gurobi\sortie\resultats_gurobi.csv
+                     2_ALTS\sortie\resultats_alts.csv
+
+5. CE QU'IL FAUT RETENIR (pistes pour le rapport)
+-------------------------------------------------
+Méthode exacte (Gurobi)
+  - Le modèle est validé : optimum des auteurs retrouvé sur 6p, 8p, 10p et 15p.
+  - Au-delà de 15 pods, l'optimalité n'est plus prouvée en 1 h. Le temps explose déjà
+    entre 10p (6 s) et 15p (991 s).
+  - La borne inférieure reste bloquée à la relaxation linéaire (17 ou 20) : les grands M
+    des contraintes (10), (16) et (19) rendent la relaxation très faible. Le gap élevé vient
+    surtout de cette borne, pas de mauvaises solutions.
+  - La mémoire devient le facteur limitant (40p : 489 millions de coefficients non nuls,
+    utilisation du fichier d'échange). Comme dans l'article, 50p et plus ne sont pas lancés.
+  - Sur 20p, notre Gurobi fait mieux que celui de l'article (49,2 contre 55,80) :
+    version plus récente (14 contre 10.0.1) et machine plus rapide.
+
+Méthode approchée (ALTS)
+  - Optimum Gurobi retrouvé à chaque run sur 6p à 15p (variance nulle), en moins d'1 s.
+  - Moyenne à +1,8 % de l'article en moyenne (de -0,3 % à +3,6 %) sur les 10 échelles.
+    Pour 8 instances sur 9, l'écart est inférieur à 1,5 écart-type de nos runs (du même ordre
+    que le hasard d'un run à l'autre). Exception : 80p, où la moyenne de l'article (181,26) est
+    meilleure que notre meilleur run (183,0). Écart positif sur 8 instances sur 10 : léger biais,
+    probablement dû à des détails non précisés par l'article.
+  - Nos meilleurs runs battent la moyenne de l'article sur 30p, 40p, 50p, 60p, 70p, 90p, 100p
+    (ex. 100p : 303,3 contre 311,67). À présenter comme un argument EN PLUS, pas comme la
+    comparaison principale (voir ci-dessous).
+  - Pourquoi on compare MOYENNE contre MOYENNE (et pas notre meilleur run) :
+      . l'article ne publie que la moyenne de ses 10 runs (avec variance et temps), pas son
+        meilleur run ; or le meilleur de 10 runs est toujours <= à la moyenne : comparer notre
+        meilleur tirage à leur résultat typique serait biaisé en notre faveur, et leur propre
+        meilleur run est forcément sous leur moyenne lui aussi ;
+      . la moyenne est ce qu'obtient en pratique quelqu'un qui lance ALTS une fois ; le
+        meilleur run dépend surtout de la chance du tirage.
+    Sur 100p, l'écart entre notre meilleur run (303,3) et notre moyenne (322,98) révèle surtout
+    une dispersion plus forte que dans l'article (voir "Points critiques").
+  - Face à Gurobi limité à 1 h : 6 % à 26 % meilleur, en quelques secondes au lieu d'1 h.
+  - ALTS passe à l'échelle (100 pods en 28 s par run) là où Gurobi manque de mémoire.
+
+Points critiques à discuter
+  - Variance plus forte que dans l'article sur les grandes instances (100p : 86,9 contre
+    20,5 ; 90p : 65,3 contre 9,4). Cause probable : détails non précisés par l'article
+    (retrait des pods inutiles au décodage, tirage des blocs dans le voisinage N2).
+  - Nos runs sont ~15 fois plus rapides que ceux de l'article (100p : 28 s contre 429 s,
+    tableau X) pour le même nombre d'évaluations : les temps ne sont pas comparables tels quels.
+  - Une seule instance par échelle dans l'article, pas de test statistique : robustesse
+    peu étayée. Hypothèses fortes : une seule station, problème statique, temps déterministes,
+    pas de conflits de circulation entre robots.
+  - Le MIP ne minimise que le makespan : les plannings Gurobi peuvent contenir des temps
+    morts pour le préparateur (dates intermédiaires pas forcément au plus tôt).
+  - Hypothèse simplificatrice de l'article, reprise dans nos deux méthodes : le retour du pod
+    en stockage après le picking n'est pas modélisé (le robot dépose le pod et repart aussitôt).
+    Piste d'amélioration : modéliser ce retour, ce qui allongerait les tournées.
+
+6. CE QU'IL RESTE À FAIRE (rendu le 18/12)
+------------------------------------------
+  - Rapport PDF, 20 pages maximum : article, modèle, ALTS, résultats (tableau ci-dessus),
+    analyse critique.
+  - PowerPoint de soutenance (une première version de 8 slides existe sur Canva).
+  - Préparer les deux soutenances.
+
+7. AVANT DE RENDRE OU DE PARTAGER
+--------------------------------
+  - RETIRER 1_Methode_exacte_Gurobi\gurobi.lic (licence personnelle) avant de partager
+    ou de rendre ce dossier. Chacun utilise sa propre licence académique Gurobi.
+  - Supprimer les dossiers __pycache__ (créés automatiquement par Python, inutiles).
+  - Dans 3_Interface\runs, supprimer les fichiers modele_*.lp (copies du modèle écrites
+    par Gurobi, jusqu'à 25 Mo chacune, inutiles pour l'historique).
+
+8. TRAVAILLER À DEUX SUR LE DRIVE
+---------------------------------
+  - Mettre tout le dossier Projet_CL02_final sur le Drive (sans gurobi.lic). Les chemins du
+    code sont relatifs : le projet tourne tel quel, où qu'il soit copié.
+  - Pour lire sans rien installer : Guide_interface.pdf, tableau_recap.csv et les captures
+    du dossier 4_Captures_interface.
+  - Pour faire tourner : Python 3 + dash (ALTS et interface) ; gurobipy + sa propre licence
+    pour la partie 1. Sans licence complète, Gurobi ne résout que 6p et 8p.
+  - Éviter de lancer l'interface en même temps sur deux PC dans le même dossier synchronisé :
+    chacun écrit ses calculs dans 3_Interface\runs, et la synchronisation du Drive peut
+    mélanger les fichiers en cours d'écriture. Le plus simple : travailler sur une copie locale
+    et ne remettre sur le Drive que les fichiers modifiés.
+  - Ne jamais écraser 1_Methode_exacte_Gurobi\sortie, 2_ALTS\sortie ni tableau_recap.csv :
+    ce sont les résultats officiels du PC fixe utilisés dans le rapport.
+
+9. DÉPÔT GITHUB
+---------------
+  Dépôt public : https://github.com/maxprades/projet-CL02-HCOP
+  Le fichier .gitignore exclut gurobi.lic (licence personnelle), le PDF de l'article (droits
+  de l'éditeur), 3_Interface\runs et les fichiers techniques.
+  Le dépôt est publié SANS licence Gurobi. Sans licence, gurobipy (pip) n'accepte que
+  2 000 variables et 2 000 contraintes : seules 6p_2r et 8p_2r sont résolues ; au-delà,
+  un message clair s'affiche. ALTS, l'interface et les tests fonctionnent entièrement.
+  Les calculs Gurobi sur les grandes instances seront montrés à la soutenance, sur le PC
+  équipé de la licence académique.
+  GitHub Actions (.github\workflows\ci.yml) relance les 14 tests à chaque push (onglet Actions).

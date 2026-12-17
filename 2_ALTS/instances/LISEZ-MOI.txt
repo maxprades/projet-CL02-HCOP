@@ -1,0 +1,4 @@
+DONNÉES DES AUTEURS (GitHub Zhao-Ziyan/G2P-Smart-Warehouse)
+===========================================================
+Mêmes fichiers JSON que dans 1_Methode_exacte_Gurobi\instances (copie, pour que ce dossier
+fonctionne seul). alts.py les lit depuis ce dossier.

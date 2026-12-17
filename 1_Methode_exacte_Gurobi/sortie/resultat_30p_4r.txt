@@ -1,0 +1,40 @@
+
+=================== RÉSULTAT ===================
+Instance : 30p_4r | Variables : 184591 | Contraintes : 133885
+Temps limite atteint : meilleure solution trouvée, pas forcément optimale
+Makespan         : 93.6
+Borne inférieure : 20.0
+Gap              : 78.6 %
+Temps de calcul  : 3604.2 s
+
+Robot 0 : pods [7, 2, 9, 14, 10]
+Robot 1 : pods [28, 22, 15, 16, 19, 8]
+Robot 2 : pods [1, 18, 5, 11, 17, 29, 24, 0, 3]
+Robot 3 : pods [26, 20, 25, 27, 13]
+Préparateur : pods [26, 7, 18, 2, 1, 5, 16, 28, 29, 17, 9, 19, 11, 14, 25, 0, 27, 15, 24, 8, 13, 20, 10, 22, 3]
+
+Pod 26 : arrive à 15.0 | picking de 15.0 à 18.3
+Pod 7 : arrive à 9.0 | picking de 36.9 à 41.4
+Pod 18 : arrive à 12.0 | picking de 41.4 à 45.6
+Pod 2 : arrive à 24.0 | picking de 45.6 à 50.1
+Pod 1 : arrive à 6.0 | picking de 50.1 à 53.1
+Pod 5 : arrive à 33.0 | picking de 53.1 à 57.0
+Pod 16 : arrive à 57.0 | picking de 57.0 à 60.3
+Pod 28 : arrive à 12.0 | picking de 60.3 à 63.0
+Pod 29 : arrive à 57.0 | picking de 63.0 à 66.0
+Pod 17 : arrive à 54.0 | picking de 66.0 à 69.6
+Pod 9 : arrive à 42.0 | picking de 69.6 à 72.0
+Pod 19 : arrive à 69.0 | picking de 72.0 à 74.4
+Pod 11 : arrive à 39.0 | picking de 74.4 à 76.5
+Pod 14 : arrive à 64.8 | picking de 76.5 à 78.9
+Pod 25 : arrive à 42.0 | picking de 78.9 à 80.4
+Pod 0 : arrive à 75.0 | picking de 80.4 à 82.5
+Pod 27 : arrive à 63.0 | picking de 82.5 à 84.9
+Pod 15 : arrive à 33.0 | picking de 84.9 à 87.3
+Pod 24 : arrive à 66.0 | picking de 87.3 à 90.0
+Pod 8 : arrive à 90.0 | picking de 90.0 à 90.3
+Pod 13 : arrive à 90.0 | picking de 90.3 à 91.2
+Pod 20 : arrive à 24.0 | picking de 91.2 à 91.8
+Pod 10 : arrive à 91.8 | picking de 91.8 à 92.1
+Pod 22 : arrive à 21.0 | picking de 92.1 à 93.0
+Pod 3 : arrive à 93.0 | picking de 93.0 à 93.6

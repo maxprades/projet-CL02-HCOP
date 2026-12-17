@@ -1,0 +1,42 @@
+
+=================== RÉSULTAT ALTS ===================
+Instance         : 40p_4r | 10 runs de 500 x 50
+Makespan par run : 96.9, 95.1, 95.1, 95.1, 95.4, 93.9, 92.7, 98.1, 99.6, 102.0
+Makespan moyen   : 96.39
+Meilleur / pire  : 92.7 / 102.0
+Variance         : 7.07 | écart-type : 2.66
+Temps moyen      : 8.3 s par run
+Référence        : 93.81 (ALTS dans l'article)
+Écart moyenne / référence : 2.75 %
+
+Meilleure solution (run 7 ) :
+  Robot 0 : pods [23, 38, 1, 20, 15, 37, 12]
+  Robot 1 : pods [3, 35, 31, 25, 28, 0, 19]
+  Robot 2 : pods [22, 18, 24, 32, 29, 8]
+  Robot 3 : pods [10, 5, 36, 16, 17, 9]
+  Pod   3 : arrive à    9.0 | picking de    9.0 à   12.3
+  Pod  22 : arrive à    9.0 | picking de   12.3 à   15.3
+  Pod  10 : arrive à    9.0 | picking de   15.3 à   18.6
+  Pod  35 : arrive à   21.0 | picking de   21.0 à   24.6
+  Pod  23 : arrive à   24.0 | picking de   24.6 à   29.1
+  Pod  18 : arrive à   24.0 | picking de   29.1 à   32.7
+  Pod  38 : arrive à   27.0 | picking de   32.7 à   36.0
+  Pod  31 : arrive à   30.0 | picking de   36.0 à   39.0
+  Pod   5 : arrive à   36.0 | picking de   39.0 à   42.6
+  Pod  24 : arrive à   39.0 | picking de   42.6 à   46.2
+  Pod   1 : arrive à   42.0 | picking de   46.2 à   49.2
+  Pod  25 : arrive à   51.0 | picking de   51.0 à   54.3
+  Pod  32 : arrive à   51.0 | picking de   54.3 à   57.9
+  Pod  36 : arrive à   54.0 | picking de   57.9 à   61.2
+  Pod  20 : arrive à   54.0 | picking de   61.2 à   64.2
+  Pod  28 : arrive à   60.0 | picking de   64.2 à   66.9
+  Pod  16 : arrive à   60.0 | picking de   66.9 à   69.0
+  Pod   0 : arrive à   66.0 | picking de   69.0 à   72.6
+  Pod  29 : arrive à   72.0 | picking de   72.6 à   75.3
+  Pod  15 : arrive à   72.0 | picking de   75.3 à   78.0
+  Pod  17 : arrive à   78.0 | picking de   78.0 à   81.9
+  Pod  37 : arrive à   78.0 | picking de   81.9 à   83.4
+  Pod  19 : arrive à   87.0 | picking de   87.0 à   89.1
+  Pod   8 : arrive à   90.0 | picking de   90.0 à   91.5
+  Pod  12 : arrive à   90.0 | picking de   91.5 à   92.1
+  Pod   9 : arrive à   90.0 | picking de   92.1 à   92.7

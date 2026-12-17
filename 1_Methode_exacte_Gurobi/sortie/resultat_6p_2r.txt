@@ -1,0 +1,17 @@
+
+=================== RÉSULTAT ===================
+Instance : 6p_2r | Variables : 487 | Contraintes : 627
+Solution OPTIMALE (prouvée par Gurobi)
+Makespan         : 16.5
+Borne inférieure : 16.5
+Gap              : 0.0 %
+Temps de calcul  : 2.2 s
+
+Robot 0 : pods [4, 0]
+Robot 1 : pods [2, 3]
+Préparateur : pods [4, 2, 0, 3]
+
+Pod 4 : arrive à 4.5 | picking de 5.7 à 9.0
+Pod 2 : arrive à 4.5 | picking de 9.0 à 12.0
+Pod 0 : arrive à 12.0 | picking de 12.0 à 14.7
+Pod 3 : arrive à 15.0 | picking de 15.0 à 16.5

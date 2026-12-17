@@ -1,0 +1,26 @@
+
+=================== RÉSULTAT ALTS ===================
+Instance         : 20p_3r | 10 runs de 500 x 50
+Makespan par run : 45.9, 47.7, 46.5, 46.5, 45.9, 47.7, 45.9, 45.9, 45.9, 45.9
+Makespan moyen   : 46.38
+Meilleur / pire  : 45.9 / 47.7
+Variance         : 0.49 | écart-type : 0.7
+Temps moyen      : 2.7 s par run
+Référence        : 45.9 (ALTS dans l'article)
+Écart moyenne / référence : 1.05 %
+
+Meilleure solution (run 1 ) :
+  Robot 0 : pods [15, 11, 16, 7]
+  Robot 1 : pods [17, 0, 8]
+  Robot 2 : pods [12, 3, 13, 5]
+  Pod  12 : arrive à    7.5 | picking de    7.5 à   11.1
+  Pod  15 : arrive à   10.5 | picking de   11.1 à   15.3
+  Pod  17 : arrive à   13.5 | picking de   15.3 à   18.6
+  Pod  11 : arrive à   24.0 | picking de   24.0 à   27.6
+  Pod   3 : arrive à   27.0 | picking de   27.6 à   31.5
+  Pod   0 : arrive à   27.0 | picking de   31.5 à   34.5
+  Pod  16 : arrive à   34.5 | picking de   34.5 à   36.6
+  Pod  13 : arrive à   34.5 | picking de   36.6 à   39.3
+  Pod   7 : arrive à   42.0 | picking de   42.0 à   43.8
+  Pod   8 : arrive à   43.5 | picking de   43.8 à   44.7
+  Pod   5 : arrive à   45.0 | picking de   45.0 à   45.9

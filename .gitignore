@@ -1,0 +1,12 @@
+# Licence Gurobi personnelle : ne jamais la publier
+gurobi.lic
+# Article IEEE (droits d'auteur de l'éditeur) : on donne le DOI dans le README
+Article/*.pdf
+# Exécutions lancées depuis l'interface
+3_Interface/runs/
+# Fichiers techniques
+__pycache__/
+*.pyc
+.DS_Store
+._*
+*.lp

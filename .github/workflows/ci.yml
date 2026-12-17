@@ -1,0 +1,28 @@
+# PROJET CL02 - Intégration continue
+# À chaque push ou pull request : installation des dépendances puis tests automatiques
+# (données, ALTS, modèle Gurobi sur 6p_2r avec la licence restreinte de pip, interface Dash).
+name: CI HCOP
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Lancer les tests
+        working-directory: 3_Interface
+        run: python -m unittest discover -s tests -v

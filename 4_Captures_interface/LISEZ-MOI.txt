@@ -1,0 +1,38 @@
+PROJET CL02 - Captures d'écran de l'interface HCOP
+===================================================
+
+21 captures (PNG, haute définition 3200 px) de toutes les fonctions de l'interface, à reprendre
+dans le rapport et la présentation. Chaque capture est expliquée, avec ses mesures, dans
+3_Interface\README.md (ou Guide_interface.pdf à la racine).
+
+Les captures montrent des CALCULS RÉELS DU PC FIXE (10/12/2026), rejoués à la vitesse d'origine :
+  - Duel 20p_3r : ALTS 10 runs (paramètres de l'article), puis Gurobi limité à 5 min ;
+  - ALTS seul sur 100p_5r, 5 runs.
+
+  N°  Fichier                           Ce qu'on y voit                                           Mesures
+  --  --------------------------------  --------------------------------------------------------  -------------------------------------
+  01  01_accueil.png                    Écran d'accueil, aperçu de l'entrepôt 20p_3r              20 pods, 3 robots, 100 articles
+  02  02_parametres.png                 Instance, mode Duel, limite Gurobi, paramètres ALTS       500 x 50, tabou 4-20, P 0,1, rho 0,5
+  03  03_duel_alts_en_calcul.png        Duel : ALTS calcule, Gurobi attend son tour               45,90 trouvé en 0,3 s, 11 pods choisis
+  04  04_duel_gurobi_en_calcul.png      Duel : ALTS terminé, Gurobi en branch-and-bound           ALTS 45,90 / moy. 46,38 ; Gurobi 55,20 à 51 s
+  05  05_gurobi_borne_et_gap.png        Cartes moteurs : borne inférieure et gap en direct        Gurobi 54,60, borne 17,00, gap 68,9 %
+  06  06_verdict.png                    Verdict du duel + comparaison à l'article                 ALTS gagne (-8,4 %) ; ALTS +1,0 % / article
+  07  07_replay.png                     Replay synchronisé des deux plannings                     T = 29,3 ; préparateur inactif 12,9 / 17,7
+  08  08_clic_sur_un_pod.png            Détail d'un pod (clic), entouré dans les deux vues        pod 7 : robot 1, picking 42,0 -> 43,8
+  09  09_convergence_deux_echelles.png  Convergence, un axe de temps par moteur (log)             ALTS 0,06-28 s ; Gurobi 8-300 s
+  10  10_convergence_echelle_commune.png Convergence, axe commun (vraies vitesses)               Gurobi : 1re solution à 8,5 s (142,5)
+  11  11_gantt.png                      Gantt comparé, attentes du préparateur hachurées          inactif : ALTS 15,9 / Gurobi 20,1
+  12  12_roulette_alns.png              Poids des voisinages N1 / N2 sur les 10 runs              tirages N1 50 % / N2 50 %
+  13  13_dispersion_des_runs.png        Meilleur makespan de chaque run                           moy. 46,38, écart-type 0,70
+  14  14_alts_100p.png                  ALTS sur 100 pods, replay                                 318,60 (moy. 324,90), 34 s / run
+  15  15_exporter.png                   Menu Exporter (CSV zip, PNG)                              -
+  16  16_historique.png                 Liste des calculs passés du PC                            -
+  17  17_resultats.png                  Onglet Résultats : chiffres clés et graphiques            +1,8 % ; 6 à 26 % ; 15 pods ; 28 s ; 7 inst.
+  18  18_tableau_campagne.png           Tableau des 13 instances                                  campagne complète du PC
+  19  19_a_retenir.png                  Conclusions de la campagne                                -
+  20  20_tests_ci.png                   Tests automatiques                                        14 tests validés en 6 s
+  21  21_dispersion_100p.png            Dispersion des 10 runs d'ALTS sur 100 pods                moy. 322,98, meilleur 303,30 (-2,7 %
+                                        (le meilleur run passe sous la moyenne de l'article)      sous l'article 311,67), écart-type 9,32
+
+Pour en refaire : lancer l'interface, faire le calcul voulu, puis capture d'écran
+(Windows + Maj + S). Les boutons Exporter donnent aussi chaque graphique en PNG.

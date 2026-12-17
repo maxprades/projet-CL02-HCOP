@@ -1,0 +1,136 @@
+PROJET CL02 - Résolution Gurobi, instance par instance (Spyder)
+================================================================
+
+CONTENU
+  modele_hcop.py     Modèle MIP de l'article
+  tester_licence.py  Vérifie que la licence académique fonctionne
+  instances\         Les 13 instances des auteurs + leurs solutions de référence (xlsx)
+  sortie\            Les résultats arrivent ici
+  gurobi.lic         Licence académique WLS (personnelle : à RETIRER avant de rendre le dossier)
+
+LANCER UNE INSTANCE
+  1. Ouvrir modele_hcop.py dans Spyder
+  2. Changer la ligne 48 :  INSTANCE = "20p_3r"
+  3. F5
+  Terminal, avec une limite de temps en secondes :  python modele_hcop.py 20p_3r 60
+  L'interface (3_Interface) lance aussi ce fichier, avec son propre dossier de sortie.
+
+ORDRE CONSEILLÉ ET DURÉE (limite 1 h par instance, comme l'article)
+  Instance   Durée estimée            Article (Gurobi 1 h)   ALTS article
+  6p_2r      quelques secondes        16,5 optimal           -
+  8p_2r      quelques secondes        18,3 optimal           -
+  10p_2r     quelques secondes        20,40 optimal          20,40
+  15p_2r     30 à 50 min              27,3 optimal           -
+  20p_3r     1 h + 1 min              UB 55,80 / LB 17       45,90
+  30p_4r     1 h + quelques min       UB 93,89 / LB 20       69,33
+  40p_4r     1 h + quelques min       UB 132,89 / LB 20      93,81
+  50p_4r     facultatif (mémoire)     out of memory          139,5
+
+RÉSULTATS OBTENUS (campagne du 12/11/2026 ; 6p, 8p et 10p mesurés le 10/12/2026)
+  Machine : PC Ryzen 7 7700X (16 threads), 32 Go DDR5, Windows 11, Gurobi 14.0.0.
+  Paramètres par défaut, limite 1 h (TimeLimit = 3600), comme l'article (Gurobi 10.0.1).
+
+  Instance  Échelle     Makespan  Borne inf.  Gap/UB   Gap/LB   Temps     Statut       Article UB / LB   ALTS article
+  6p_2r     validation  16,5      16,5        0 %      0 %      2,2 s     optimal      16,5 (xlsx)       -
+  8p_2r     validation  18,3      18,3        0 %      0 %      3,1 s     optimal      18,3 (xlsx)       -
+  10p_2r    Scale 1     20,4      20,4        0 %      0 %      5,6 s     optimal      20,40 optimal     20,40
+  15p_2r    validation  27,3      27,3        0 %      0 %      991 s     optimal      27,3 (xlsx)       -
+  20p_3r    Scale 2     49,2      17,0        65,4 %   189 %    3 600 s   limite 1 h   55,80 / 17        45,90
+  30p_4r    Scale 3     93,6      20,0        78,6 %   368 %    3 604 s   limite 1 h   93,89 / 20        69,33
+  40p_4r    Scale 4     127,5     20,0        84,3 %   538 %    3 604 s   limite 1 h   132,89 / 20       93,81
+  50p_4r    Scale 5     non lancé (mémoire insuffisante, l'article est aussi en « out of memory »)
+
+  6p, 8p et 10p : mesurés le 10/12/2026, dans la même séance, PC sans autre tâche.
+
+  Gap/UB = (UB - LB) / UB : formule de l'article.
+  Gap/LB = (UB - LB) / LB : formule à vérifier dans le support de cours.
+  « validation » = instances présentes seulement sur le GitHub des auteurs, avec leur
+  solution MILP en xlsx (pas dans le tableau VIII de l'article).
+
+EXPLORATION DE L'ARBRE (branch-and-bound)
+  Instance  Nœuds explorés  Temps     Rythme moyen     Phases de quasi-blocage
+  6p_2r     10 506          2,2 s     ~4 860 nœuds/s   aucune
+  8p_2r     7 496           3,1 s     ~2 410 nœuds/s   aucune
+  10p_2r    10 237          5,6 s     ~1 820 nœuds/s   aucune
+  15p_2r    629 466         991 s     ~635 nœuds/s     aucune
+  20p_3r    520 855         3 600 s   ~145 nœuds/s     aucune
+  30p_4r    85 499          3 604 s   ~24 nœuds/s      3 phases : ~25 nœuds en 4 min (171-410 s),
+                                                       ~30 nœuds en 11 min (1 978-2 636 s),
+                                                       ~20 nœuds en 4 min (3 215-3 446 s)
+  40p_4r    22 189          3 604 s   ~6 nœuds/s       1 phase : ~25 nœuds en 18 min (844-1 952 s)
+
+  - Plus l'instance est grande, plus chaque nœud coûte cher (relaxation linéaire plus lourde) :
+    on passe de plusieurs milliers de nœuds par seconde à quelques-uns.
+  - Quasi-blocage = Gurobi ne traite plus qu'un nœud toutes les 10 à 90 s environ.
+    Le phénomène apparaît aussi sur 30p_4r, alors que la RAM n'était pas saturée (~21 Go) :
+    ce n'est donc pas uniquement un problème de mémoire. La cause exacte n'apparaît pas
+    dans le journal (probablement des nœuds très coûteux à résoudre). Sur 40p_4r, le passage
+    sur le fichier d'échange du SSD a vraisemblablement allongé cette phase.
+
+ANNOTATIONS PAR INSTANCE
+
+  6p_2r, 8p_2r (validation)
+  - Optimum prouvé en quelques secondes, identique aux fichiers xlsx des auteurs.
+  - Sert à valider notre modèle Gurobi et le décodage de l'ALTS (verifier_decodage.py).
+
+  10p_2r (Scale 1)
+  - Optimum 20,4 en 5,6 s : on retrouve exactement la valeur de l'article.
+  - Seule échelle de l'article que Gurobi résout à l'optimum.
+
+  15p_2r (validation)
+  - Optimum 27,3, identique au xlsx des auteurs, mais 991 s (16,5 min) au lieu de 6 s
+    pour 10p. Toujours 2 robots : le temps explose avec le nombre de pods seul.
+
+  20p_3r (Scale 2)
+  - Limite d'1 h atteinte. Solution 49,2, meilleure que celle de l'article (55,80),
+    sans doute grâce à une version de Gurobi plus récente et à une machine plus rapide.
+  - La borne inférieure reste bloquée à 17 (valeur de la relaxation linéaire à la racine) :
+    le gap élevé vient surtout de cette borne faible, pas d'une mauvaise solution.
+  - 7 % au-dessus de l'ALTS de l'article (45,90).
+
+  30p_4r (Scale 3)
+  - Limite d'1 h atteinte. Solution 93,6, très proche de l'article (93,89).
+  - 152,6 millions de coefficients non nuls ; environ 21 Go de RAM utilisés ;
+    processeur à ~30 % seulement : le calcul est limité par la mémoire, pas par le CPU.
+  - 85 499 nœuds en 1 h, dont 3 phases de quasi-blocage (environ 19 min au total).
+  - 35 % au-dessus de l'ALTS de l'article (69,33).
+
+  40p_4r (Scale 4) - ce qui s'est passé
+  - Taille du modèle : 328 121 variables (dont 328 000 entières), 314 515 contraintes,
+    489 millions de coefficients non nuls (3 fois plus que 30p).
+  - Presolve (40 s) : supprime 317 339 colonnes, il reste 10 782 variables binaires.
+  - Racine (58 s) : relaxation linéaire = 20. Cette borne ne bougera plus de l'heure.
+  - Première solution à 67 s : 543. Les heuristiques descendent vite : 305,7 à 105 s,
+    179,1 à 129 s, 159,9 à 172 s.
+  - Exploration de l'arbre : 132,9 à 549 s (déjà la valeur de l'article), 132,6 à 629 s.
+  - Quasi-blocage entre 844 s et 1 952 s : seulement ~25 nœuds explorés en 18 min
+    (7 406 -> 7 430). Pendant le calcul, mémoire validée 43,8 / 52,8 Go pour 32 Go de RAM :
+    Windows utilise le fichier d'échange du SSD (SSD à 100 %). Le même type de blocage
+    existe sur 30p sans saturation : la mémoire l'aggrave mais n'en est pas la seule cause.
+  - Reprise ensuite : 129,9 à 2 844 s, puis 127,5 à 3 006 s.
+  - Arrêt à 3 604 s : 22 189 nœuds, 2,1 millions d'itérations du simplexe, gap 84,3 %.
+    Pas de plantage, mais une machine plus petite aurait été en « out of memory ».
+  - Solution : 30 pods utilisés sur 40. Robots : 10, 6, 8 et 6 pods.
+    Le préparateur a des temps morts (ex. libre à 41,1, pod suivant traité à 58,8) :
+    le MIP minimise seulement le makespan, les dates intermédiaires ne sont pas
+    forcément au plus tôt.
+  - 36 % au-dessus de l'ALTS de l'article (93,81), obtenue en quelques secondes.
+
+CONSTATS GÉNÉRAUX (pour le rapport)
+  - Le modèle est correct : optimum des auteurs retrouvé sur toutes les petites instances.
+  - Au-delà de 15 pods, Gurobi ne prouve plus l'optimalité en 1 h.
+  - La borne inférieure reste égale à la relaxation linéaire (17 ou 20) : les grands M
+    des contraintes (10), (16) et (19) affaiblissent la relaxation, le gap ne se referme pas.
+  - La taille du modèle croît très vite (152,6 M puis 489 M coefficients non nuls de
+    30p à 40p) : la mémoire devient le facteur limitant, comme dans l'article.
+  - Sur les mêmes instances, l'ALTS de l'article fait 7 % à 36 % mieux que Gurobi en 1 h :
+    c'est la justification de la méthode approchée (partie 2_ALTS).
+
+RÉSULTATS (dossier sortie)
+  Tous les résultats de ce dossier ont été obtenus sur le PC fixe (12/11/2026).
+  resultats_gurobi.csv     une ligne ajoutée à chaque exécution (Excel)
+  resultat_<instance>.txt  solution détaillée
+  log_<instance>.txt       journal complet de Gurobi
+
+Pendant une résolution : PC branché, connecté à internet, sans mise en veille.
+Ne pas partager ce dossier tant que gurobi.lic est dedans.

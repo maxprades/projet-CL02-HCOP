@@ -1,0 +1,21 @@
+ARTICLE ÉTUDIÉ
+==============
+Zhao Z., Cheng J., Liang J., Liu S., Zhou M., Al-Turki Y. (2024).
+"Order Picking Optimization in Smart Warehouses With Human-Robot Collaboration".
+IEEE Internet of Things Journal, vol. 11, n° 9, p. 16314-16324.
+DOI : 10.1109/JIOT.2024.3352658
+
+Article_Zhao_2024.pdf
+    L'article complet.
+
+Données des auteurs : https://github.com/Zhao-Ziyan/G2P-Smart-Warehouse
+    - 13 instances (fichiers JSON) : copiées dans 1_Methode_exacte_Gurobi\instances et 2_ALTS\instances
+    - 4 solutions optimales des auteurs (fichiers *-MILP.xlsx) : dans 1_Methode_exacte_Gurobi\instances
+
+CORRESPONDANCE FICHIERS / ÉCHELLES DE L'ARTICLE
+    10p_2r = Scale 1      60p_4r  = Scale 6
+    20p_3r = Scale 2      70p_4r  = Scale 7
+    30p_4r = Scale 3      80p_5r  = Scale 8
+    40p_4r = Scale 4      90p_5r  = Scale 9
+    50p_4r = Scale 5      100p_5r = Scale 10
+    6p_2r, 8p_2r, 15p_2r : instances de validation (absentes des tableaux de l'article)

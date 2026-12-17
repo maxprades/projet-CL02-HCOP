@@ -1,0 +1,9 @@
+DONNÉES DES AUTEURS (GitHub Zhao-Ziyan/G2P-Smart-Warehouse)
+===========================================================
+  <n>p_<r>r.json   Une instance : n pods, r robots. Contient les stocks des pods (A),
+                   les commandes (B), les temps de trajet aller (Tp) et retour (Td),
+                   le temps de prélèvement d'un article (Th).
+  <n>p-MILP.xlsx   Solution optimale des auteurs pour 6, 8, 10 et 15 pods (sert à valider le modèle).
+
+  10p_2r = Scale 1 ... 100p_5r = Scale 10 (voir ..\..\Article\LISEZ-MOI.txt)
+  6p_2r, 8p_2r, 15p_2r : instances de validation, absentes des tableaux de l'article.

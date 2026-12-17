@@ -1,0 +1,58 @@
+
+=================== RÉSULTAT ALTS ===================
+Instance         : 70p_4r | 10 runs de 500 x 50
+Makespan par run : 227.1, 219.0, 221.1, 228.6, 216.3, 218.4, 216.0, 224.1, 217.5, 228.6
+Makespan moyen   : 221.67
+Meilleur / pire  : 216.0 / 228.6
+Variance         : 22.8 | écart-type : 4.77
+Temps moyen      : 18.2 s par run
+Référence        : 216.54 (ALTS dans l'article)
+Écart moyenne / référence : 2.37 %
+
+Meilleure solution (run 7 ) :
+  Robot 0 : pods [37, 32, 10, 30, 18, 50, 36, 5, 40, 56]
+  Robot 1 : pods [49, 28, 15, 22, 8, 24, 23, 53, 38, 2]
+  Robot 2 : pods [7, 47, 44, 54, 29, 31, 41, 51, 27, 69, 52]
+  Robot 3 : pods [64, 68, 65, 1, 35, 61, 67, 33, 3, 17, 11]
+  Pod  64 : arrive à   13.5 | picking de   13.5 à   16.8
+  Pod  49 : arrive à   31.5 | picking de   31.5 à   34.5
+  Pod  68 : arrive à   33.0 | picking de   34.5 à   37.5
+  Pod  37 : arrive à   34.5 | picking de   37.5 à   41.4
+  Pod   7 : arrive à   37.5 | picking de   41.4 à   44.7
+  Pod  47 : arrive à   45.0 | picking de   45.0 à   48.3
+  Pod  65 : arrive à   46.5 | picking de   48.3 à   52.8
+  Pod  44 : arrive à   49.5 | picking de   52.8 à   55.8
+  Pod  28 : arrive à   57.0 | picking de   57.0 à   60.6
+  Pod  32 : arrive à   66.0 | picking de   66.0 à   69.3
+  Pod   1 : arrive à   69.0 | picking de   69.3 à   72.6
+  Pod  54 : arrive à   72.0 | picking de   72.6 à   75.9
+  Pod  15 : arrive à   73.5 | picking de   75.9 à   78.9
+  Pod  35 : arrive à   76.5 | picking de   78.9 à   82.2
+  Pod  22 : arrive à   84.0 | picking de   84.0 à   87.6
+  Pod  10 : arrive à   88.5 | picking de   88.5 à   91.8
+  Pod  29 : arrive à   91.5 | picking de   91.8 à   94.8
+  Pod  61 : arrive à   96.0 | picking de   96.0 à   99.6
+  Pod  31 : arrive à   99.0 | picking de   99.6 à  102.9
+  Pod  30 : arrive à  105.0 | picking de  105.0 à  109.2
+  Pod  67 : arrive à  115.5 | picking de  115.5 à  118.2
+  Pod   8 : arrive à  118.5 | picking de  118.5 à  122.1
+  Pod  41 : arrive à  118.5 | picking de  122.1 à  125.1
+  Pod  18 : arrive à  127.5 | picking de  127.5 à  131.4
+  Pod  51 : arrive à  135.0 | picking de  135.0 à  138.0
+  Pod  50 : arrive à  141.0 | picking de  141.0 à  143.7
+  Pod  33 : arrive à  144.0 | picking de  144.0 à  147.0
+  Pod  24 : arrive à  144.0 | picking de  147.0 à  150.0
+  Pod  27 : arrive à  154.5 | picking de  154.5 à  156.9
+  Pod   3 : arrive à  157.5 | picking de  157.5 à  159.6
+  Pod  23 : arrive à  160.5 | picking de  160.5 à  163.2
+  Pod  36 : arrive à  163.5 | picking de  163.5 à  167.1
+  Pod  53 : arrive à  168.0 | picking de  168.0 à  170.7
+  Pod   5 : arrive à  168.0 | picking de  170.7 à  173.1
+  Pod  40 : arrive à  181.5 | picking de  181.5 à  183.0
+  Pod  38 : arrive à  184.5 | picking de  184.5 à  186.9
+  Pod  69 : arrive à  186.0 | picking de  186.9 à  189.0
+  Pod  17 : arrive à  198.0 | picking de  198.0 à  200.1
+  Pod  56 : arrive à  213.0 | picking de  213.0 à  213.9
+  Pod   2 : arrive à  213.0 | picking de  213.9 à  214.8
+  Pod  52 : arrive à  214.5 | picking de  214.8 à  215.7
+  Pod  11 : arrive à  214.5 | picking de  215.7 à  216.0

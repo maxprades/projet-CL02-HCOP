@@ -1,0 +1,19 @@
+
+=================== RÉSULTAT ===================
+Instance : 15p_2r | Variables : 8221 | Contraintes : 9677
+Solution OPTIMALE (prouvée par Gurobi)
+Makespan         : 27.3
+Borne inférieure : 27.3
+Gap              : 0.0 %
+Temps de calcul  : 990.6 s
+
+Robot 0 : pods [4, 11, 8]
+Robot 1 : pods [7, 3, 6]
+Préparateur : pods [4, 7, 3, 11, 8, 6]
+
+Pod 4 : arrive à 6.0 | picking de 6.0 à 9.9
+Pod 7 : arrive à 9.0 | picking de 9.9 à 13.5
+Pod 3 : arrive à 12.0 | picking de 13.5 à 16.8
+Pod 11 : arrive à 18.0 | picking de 20.1 à 24.0
+Pod 8 : arrive à 24.0 | picking de 24.0 à 25.2
+Pod 6 : arrive à 25.2 | picking de 25.2 à 27.3
