@@ -15,6 +15,19 @@
 #  - historique : rouvrir un calcul passé sans le relancer ; export CSV / PNG
 #  - onglet Résultats : la campagne complète du PC comparée à l'article
 #  - panneau CI : lance les tests automatiques (les mêmes que GitHub Actions)
+#
+#  Principe de Dash (à savoir pour l'oral) :
+#    - la MISE EN PAGE (app.layout) décrit la page : boutons, listes, graphiques ;
+#    - chaque fonction précédée de @app.callback est appelée automatiquement
+#      quand un élément change (Input) et met à jour d'autres éléments (Output) ;
+#    - un minuteur (dcc.Interval, toutes les 0,6 s) appelle rafraichir()
+#      pendant un calcul : c'est ce qui donne l'affichage « en direct ».
+#  L'interface ne calcule rien elle-même : moteur.py lance Gurobi et ALTS dans
+#  des processus séparés et lit les fichiers de suivi qu'ils écrivent.
+#
+#  Plan du fichier : mise en page -> instance et mode -> lancer / arrêter ->
+#  historique -> rafraîchissement (cartes, verdict, graphiques) -> export ->
+#  onglet Résultats -> tests -> démarrage.
 # =====================================================================
 
 import io
@@ -338,6 +351,8 @@ def fmt(v, n=2):
 
 
 def carte_moteur(nom, m, infos, params):
+    """Carte d'un moteur (Gurobi ou ALTS) : état, meilleur makespan, chiffres clés,
+    barre de progression. Gurobi : borne et gap ; ALTS : évaluations et runs."""
     classe = "moteur g" if nom == "gurobi" else "moteur a"
     fin, pr, deb = m["fin"], m["progres"], m["debut"]
     if m["en_attente"]:
@@ -392,6 +407,7 @@ def carte_moteur(nom, m, infos, params):
 
 
 def ecart_pct(nous, ref):
+    """Écart en % à la référence ; « + 0.0 » évite d'afficher « -0,0 % »."""
     return None if (nous is None or not ref) else round(100 * (nous - ref) / ref, 1) + 0.0
 
 
@@ -428,6 +444,8 @@ def tableau_references(ms, infos, params):
 
 
 def verdict(etat, infos, params):
+    """Encadré de fin de calcul. En Duel, compare le makespan de Gurobi au MEILLEUR
+    run d'ALTS (ce que chaque méthode fournirait en pratique), puis les deux à l'article."""
     ms = etat["moteurs"]
     if etat["en_cours"] or not ms or any(m["fin"] is None or m["fin"].get("obj") is None for m in ms.values()):
         return None

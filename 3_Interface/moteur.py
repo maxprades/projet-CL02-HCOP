@@ -228,6 +228,8 @@ class Suivi:
                 lignes = f.read().strip().splitlines()
         except OSError:
             lignes = []
+        # On garde les lignes qui parlent d'erreur ou de licence (« Error », « GurobiError »,
+        # « license »), sinon les 4 dernières lignes de la console.
         utiles = [l for l in lignes if "rror" in l or "icense" in l] or lignes[-4:]
         return " | ".join(utiles[-3:]) if utiles else "arrêt sans résultat"
 

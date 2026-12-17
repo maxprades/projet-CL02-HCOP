@@ -38,6 +38,13 @@ D_MAX = 20            # durée tabou maximale
 P = 0.1               # pénalité de la mémoire long terme
 RHO = 0.5             # poids de l'historique dans la mise à jour des poids, formule (23)
 
+# Nos choix là où l'article n'est pas précis (section 6.3 du rapport) :
+#   - la durée tabou est comptée en itérations EXTÉRIEURES (un mouvement par itération) ;
+#   - un mouvement est identifié par les PODS échangés, pas par leurs positions ;
+#   - la liste tabou et la pénalité portent sur le mouvement réellement effectué ;
+#   - dans N2, les deux blocs échangés ne doivent pas se chevaucher.
+# Les résultats sont reproductibles : le run n utilise la graine n (random.seed).
+
 # Valeurs de l'article, pour comparer (makespan moyen d'ALTS sur 10 runs,
 # ou optimum de Gurobi pour les petites instances)
 REFERENCE = {"6p_2r": 16.5, "8p_2r": 18.3, "10p_2r": 20.40, "15p_2r": 27.3,

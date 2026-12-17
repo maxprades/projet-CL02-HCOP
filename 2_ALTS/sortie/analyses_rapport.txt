@@ -1,0 +1,34 @@
+1. BORNE INFÉRIEURE LB ET ÉCART GapLB = (moyenne ALTS - LB) / LB
+Instance         LB  Moy. ALTS    GapLB
+6p_2r         15.00      16.50    10.0 %
+8p_2r         16.50      18.30    10.9 %
+10p_2r        18.30      20.40    11.5 %
+15p_2r        24.30      27.30    12.3 %
+20p_3r        43.80      46.38     5.9 %
+30p_4r        64.05      69.15     8.0 %
+40p_4r        89.55      96.39     7.6 %
+50p_4r       134.55     140.61     4.5 %
+60p_4r       203.17     221.82     9.2 %
+70p_4r       205.05     221.67     8.1 %
+80p_5r       170.10     186.99     9.9 %
+90p_5r       216.90     241.41    11.3 %
+100p_5r      289.20     322.98    11.7 %
+
+2. TEST DE WELCH : nos 10 runs contre la moyenne et la variance de l'article
+Instance       Nous  Article    Écart  p-valeur  Conclusion
+10p_2r        20.40    20.40                  -  identique (aucune dispersion)
+20p_3r        46.38    45.90    +1.0 %     0.070  écart dû au hasard possible
+30p_4r        69.15    69.33    -0.3 %     0.776  écart dû au hasard possible
+40p_4r        96.39    93.81    +2.8 %     0.018  écart significatif
+50p_4r       140.61   139.50    +0.8 %     0.165  écart dû au hasard possible
+60p_4r       221.82   217.23    +2.1 %     0.043  écart significatif
+70p_4r       221.67   216.54    +2.4 %     0.014  écart significatif
+80p_5r       186.99   181.26    +3.2 %     0.000  écart significatif
+90p_5r       241.41   236.28    +2.2 %     0.100  écart dû au hasard possible
+100p_5r      322.98   311.67    +3.6 %     0.006  écart significatif
+Écart significatif sur 5 instances sur 9 (10p_2r : identique).
+
+3. ROBUSTESSE : meilleure liste d'ALTS, temps de trajet à +/- 20 %, 1 000 tirages
+20p_3r     makespan   45.90 | hausse moyenne +3.0 % | 95 % des cas sous +8.4 %
+40p_4r     makespan   92.70 | hausse moyenne +1.1 % | 95 % des cas sous +5.0 %
+100p_5r    makespan  303.30 | hausse moyenne +1.5 % | 95 % des cas sous +4.0 %

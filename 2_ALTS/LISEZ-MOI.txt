@@ -4,6 +4,8 @@ PROJET CL02 - Partie 2 : métaheuristique ALTS
 CONTENU
   alts.py               Le code ALTS complet (décodage + recherche tabou + ALNS)
   verifier_decodage.py  Vérifie le décodage sur 6p et 8p (test de toutes les listes)
+  analyses_rapport.py   Recalcule les analyses de la section 7 du rapport : borne LB,
+                        test de Welch contre l'article, robustesse à +/- 20 % (1 min, scipy)
   instances\            Les 13 instances des auteurs (JSON)
   sortie\               Créé au premier lancement : resultats_alts.csv (une ligne par instance)
 
@@ -18,6 +20,8 @@ LANCER
   Résultats : sortie\resultats_alts.csv (une ligne par instance)
               sortie\resultat_alts_<instance>.txt (détail des runs + planning)
   Vérification du décodage : ouvrir verifier_decodage.py, F5 (quelques secondes).
+  Analyses du rapport : ouvrir analyses_rapport.py, F5 (environ 1 min)
+                        -> sortie\analyses_rapport.txt
 
 STRUCTURE DE alts.py (5 parties)
   1. Lecture de l'instance
