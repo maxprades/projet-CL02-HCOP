@@ -27,16 +27,16 @@ Attendus de l'UV (40 % de la note) :
   3_Interface\               Interface "HCOP Control Room" : Gurobi / ALTS / Duel, entrepôt en
                              direct, replay animé, comparaison à l'article, analyse d'ALTS,
                              historique, export, onglet Résultats, tests automatiques.
-                             Guide complet : 3_Interface\README.md (ou Guide_interface.pdf)
+                             Guide complet : 3_Interface\INFOS_UTILES_interface.md (ou Guide_interface.pdf)
   4_Captures_interface\      21 captures de l'interface (calculs réels du PC), à reprendre
-                             dans le rapport et la présentation ; index dans son LISEZ-MOI.txt
+                             dans le rapport et la présentation ; index dans son INFOS_UTILES.txt
   Guide_interface.pdf        Le guide de l'interface avec toutes les captures (lisible sur le Drive)
   README.md                  Page d'accueil du dépôt GitHub (présentation, installation, résultats)
   .github\workflows\ci.yml   Intégration continue GitHub Actions (tests à chaque push)
   requirements.txt           Dépendances Python (dash, plotly, gurobipy)
   Article\                   L'article en PDF et la correspondance fichiers / échelles
   tableau_recap.csv          Tableau récapitulatif Gurobi / ALTS / article (s'ouvre dans Excel)
-Chaque dossier a son propre LISEZ-MOI.txt avec le détail.
+Chaque dossier a son propre INFOS_UTILES.txt avec le détail.
 
 Tous les résultats proviennent du même PC fixe :
 Ryzen 7 7700X (16 threads), 32 Go DDR5, Windows 11, Python 3.12 (Spyder), Gurobi 14.0.0.
@@ -48,9 +48,9 @@ Prérequis : Python 3 (Spyder conseillé). Gurobi seulement pour la partie 1 :
   - Gurobi : ouvrir 1_Methode_exacte_Gurobi\modele_hcop.py, choisir l'instance (ligne 48), F5.
              Attention : au-delà de 15 pods, chaque instance tourne 1 h.
   - ALTS   : ouvrir 2_ALTS\alts.py, F5 -> les 13 instances à la suite (~23 min au total).
-  - Interface : installer dash une fois (voir 3_Interface\LISEZ-MOI.txt), puis ouvrir 3_Interface\app.py, F5
+  - Interface : installer dash une fois (voir 3_Interface\INFOS_UTILES.txt), puis ouvrir 3_Interface\app.py, F5
                 -> navigateur sur http://127.0.0.1:8050. Mode d'emploi complet, fonction par fonction,
-                avec captures et mesures : Guide_interface.pdf (ou 3_Interface\README.md).
+                avec captures et mesures : Guide_interface.pdf (ou 3_Interface\INFOS_UTILES_interface.md).
   Données : 13 instances JSON des auteurs (GitHub Zhao-Ziyan/G2P-Smart-Warehouse), copiées
   dans les dossiers "instances" de chaque partie.
 

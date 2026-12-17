@@ -416,7 +416,7 @@ except gp.GurobiError as erreur_gurobi:
     print("ERROR (size-limited license) : instance trop grande pour la licence restreinte de pip")
     print("(" + str(m.NumVars) + " variables, " + str(m.NumConstrs) + " contraintes ; limite : 2 000).")
     print("Sans licence académique, seules 6p_2r et 8p_2r sont résolues. Les grandes instances")
-    print("demandent la licence académique Gurobi (voir LISEZ-MOI) : démonstration prévue à la soutenance.")
+    print("demandent la licence académique Gurobi (voir INFOS_UTILES) : démonstration prévue à la soutenance.")
     sys.exit(1)
 
 

@@ -10,5 +10,5 @@ RÉSULTATS DE LA MÉTHODE EXACTE (Gurobi) - campagne du 12/11/2026 sur le PC fix
 
 Instances : 6p, 8p, 10p, 15p (optimum prouvé) ; 20p, 30p, 40p (arrêt à la limite d'1 h).
 50p et plus : non lancées (mémoire insuffisante, comme dans l'article).
-Analyse détaillée instance par instance : ..\LISEZ-MOI.txt
+Analyse détaillée instance par instance : ..\INFOS_UTILES.txt
 Chaque nouveau lancement de modele_hcop.py AJOUTE une ligne au CSV (supprimer les doublons).

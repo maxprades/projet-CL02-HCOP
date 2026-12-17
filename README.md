@@ -58,14 +58,14 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-r", "requirements.txt"
 |---|---|
 | `1_Methode_exacte_Gurobi/` | `modele_hcop.py` (MIP de l'article, contraintes 1 à 21), instances, résultats de la campagne Gurobi (`sortie/`) |
 | `2_ALTS/` | `alts.py` (ALTS, paramètres de l'article), `verifier_decodage.py`, `analyses_rapport.py` (borne LB, test de Welch, robustesse), résultats de la campagne ALTS (`sortie/`) |
-| `3_Interface/` | `app.py` (interface Dash), `moteur.py`, `runner_alts.py`, `assets/` (style, vue animée), `tests/`. Guide complet : [`3_Interface/README.md`](3_Interface/README.md) |
+| `3_Interface/` | `app.py` (interface Dash), `moteur.py`, `runner_alts.py`, `assets/` (style, vue animée), `tests/`. Guide complet : [`3_Interface/INFOS_UTILES_interface.md`](3_Interface/INFOS_UTILES_interface.md) |
 | `4_Captures_interface/` | Captures de toutes les fonctions de l'interface, sur des calculs réels ; `recadrees/` : versions recadrées pour le rapport |
 | `Guide_interface.pdf` | Le guide de l'interface en PDF, avec les captures |
 | `Article/` | Référence de l'article et correspondance fichiers / échelles. Le PDF n'est pas publié (droits de l'éditeur) |
 | `.github/workflows/ci.yml` | Pipeline GitHub Actions (tests à chaque push) |
 | `tableau_recap.csv` | Tableau récapitulatif Gurobi / ALTS / article |
 
-Chaque dossier contient un `LISEZ-MOI.txt` détaillé.
+Chaque dossier contient un `INFOS_UTILES.txt` détaillé.
 
 ---
 
@@ -129,7 +129,7 @@ Ce que montrent ces résultats :
 
 ## Interface
 
-Le mode d'emploi complet, fonction par fonction, avec captures et mesures, est dans [`3_Interface/README.md`](3_Interface/README.md).
+Le mode d'emploi complet, fonction par fonction, avec captures et mesures, est dans [`3_Interface/INFOS_UTILES_interface.md`](3_Interface/INFOS_UTILES_interface.md).
 
 | | |
 |---|---|

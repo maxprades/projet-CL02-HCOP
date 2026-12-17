@@ -8,4 +8,4 @@ RÉSULTATS D'ALTS - campagne du 10/12/2026 sur le PC fixe (13 instances, ~23 min
                                 (pods de chaque robot, arrivée et picking de chaque pod).
 
 Chaque nouveau lancement d'alts.py AJOUTE des lignes au CSV (supprimer les doublons).
-Tableau récapitulatif ALTS / Gurobi / article : ..\..\LISEZ-MOI.txt (partie 4).
+Tableau récapitulatif ALTS / Gurobi / article : ..\..\INFOS_UTILES.txt (partie 4).

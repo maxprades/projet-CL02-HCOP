@@ -3,7 +3,7 @@ PROJET CL02 - Captures d'écran de l'interface HCOP
 
 21 captures (PNG, haute définition 3200 px) de toutes les fonctions de l'interface, à reprendre
 dans le rapport et la présentation. Chaque capture est expliquée, avec ses mesures, dans
-3_Interface\README.md (ou Guide_interface.pdf à la racine).
+3_Interface\INFOS_UTILES_interface.md (ou Guide_interface.pdf à la racine).
 
 Les captures montrent des CALCULS RÉELS DU PC FIXE (10/12/2026), rejoués à la vitesse d'origine :
   - Duel 20p_3r : ALTS 10 runs (paramètres de l'article), puis Gurobi limité à 5 min ;

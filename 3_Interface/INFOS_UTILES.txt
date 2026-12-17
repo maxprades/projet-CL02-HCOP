@@ -2,7 +2,7 @@ PROJET CL02 - Partie 3 : interface "HCOP Control Room" (Dash, en localhost)
 ==========================================================================
 
 GUIDE COMPLET, fonction par fonction, avec captures et mesures :
-  README.md (dans ce dossier) ou Guide_interface.pdf (à la racine du projet).
+  INFOS_UTILES_interface.md (dans ce dossier) ou Guide_interface.pdf (à la racine du projet).
 
 INSTALLATION (une seule fois)
   Spyder refuse "%pip install" dans sa console. Coller plutôt ces 2 lignes dans la console Spyder :
