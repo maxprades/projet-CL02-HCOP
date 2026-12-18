@@ -63,6 +63,8 @@ FICHIERS
   runs\            Créé automatiquement : un dossier par lancement (paramètres, suivi,
                    résultats Gurobi). Les résultats officiels des parties 1 et 2 ne sont
                    jamais modifiés par l'interface.
+                   3 exemples fournis (à rouvrir dans l'Historique, sans licence) :
+                   Duel 8p_2r, Duel 20p_3r (Gurobi 5 min) et ALTS 100p_5r (10 runs).
 
 LIEN AVEC LES PARTIES 1 ET 2 (ajouts faits pour l'interface, sans changer modèle ni algorithme)
   - modele_hcop.py : limite de temps possible en 2e argument (python modele_hcop.py 20p_3r 60),

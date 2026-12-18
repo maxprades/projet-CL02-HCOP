@@ -9,6 +9,8 @@ Toutes les captures de ce guide (dossier [`4_Captures_interface`](../4_Captures_
 
 Leurs journaux ont été rejoués à la vitesse d'origine pour prendre les captures. Les chiffres cités ci-dessous sont ceux de ces calculs.
 
+Trois calculs sont fournis dans `3_Interface/runs` et se rouvrent dans l'onglet Replay, même sans licence Gurobi : Duel 8p_2r (Gurobi optimal 18,3 en 3,3 s), Duel 20p_3r (celui des captures : Gurobi 50,10 à 300 s, ALTS 46,38 en moyenne) et ALTS 100p_5r (10 runs, moyenne 322,98).
+
 ---
 
 ## Sommaire

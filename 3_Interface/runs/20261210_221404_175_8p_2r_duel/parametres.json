@@ -1,0 +1,14 @@
+{
+  "instance": "8p_2r",
+  "mode": "duel",
+  "params": {
+    "temps_gurobi": 60,
+    "runs": 10,
+    "iter_ext": 500,
+    "iter_int": 50,
+    "d_min": 4,
+    "d_max": 20,
+    "P": 0.1,
+    "rho": 0.5
+  }
+}

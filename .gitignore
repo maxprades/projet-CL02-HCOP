@@ -2,8 +2,11 @@
 gurobi.lic
 # Article IEEE (droits d'auteur de l'éditeur) : on donne le DOI dans le README
 Article/*.pdf
-# Exécutions lancées depuis l'interface
-3_Interface/runs/
+# Exécutions lancées depuis l'interface (on garde 3 exemples rouvrables dans l'onglet Replay)
+3_Interface/runs/*
+!3_Interface/runs/20261210_221404_175_8p_2r_duel/
+!3_Interface/runs/20261210_224400_175_20p_3r_duel/
+!3_Interface/runs/20261210_234736_460_100p_5r_alts/
 # Fichiers techniques
 __pycache__/
 *.pyc

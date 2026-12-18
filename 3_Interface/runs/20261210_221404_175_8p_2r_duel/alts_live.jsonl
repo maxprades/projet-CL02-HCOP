@@ -1,0 +1,35 @@
+{"type": "debut", "runs": 10, "iter_ext": 500, "iter_int": 50, "horloge": 1796937244.2289512}
+{"type": "solution", "t": 0.005933046340942383, "run": 1, "it": 1, "obj": 18.6, "robots": [[3, 0, 7], [6, 4]], "ordre": [3, 6, 0, 7, 4], "horloge": 1796937244.2348843}
+{"type": "progres", "t": 0.005933046340942383, "run": 1, "it": 1, "evaluations": 50, "obj": 18.6, "obj_run": 18.6, "horloge": 1796937244.2348843}
+{"type": "solution", "t": 0.0069332122802734375, "run": 1, "it": 2, "obj": 18.3, "robots": [[3, 0, 7], [4, 6]], "ordre": [3, 4, 0, 7, 6], "horloge": 1796937244.2358844}
+{"type": "progres", "t": 0.25649166107177734, "run": 1, "it": 305, "evaluations": 15250, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937244.4854429}
+{"type": "progres", "t": 0.4225924015045166, "run": 1, "it": 500, "evaluations": 25000, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937244.6515436}
+{"type": "run", "run": 1, "obj": 18.3, "temps": 0.4176633358001709, "horloge": 1796937244.6515436}
+{"type": "progres", "t": 0.6728112697601318, "run": 2, "it": 302, "evaluations": 40100, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937244.9017625}
+{"type": "progres", "t": 0.8413217067718506, "run": 2, "it": 500, "evaluations": 50000, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937245.070273}
+{"type": "run", "run": 2, "obj": 18.3, "temps": 0.41972851753234863, "horloge": 1796937245.0712721}
+{"type": "progres", "t": 1.0918054580688477, "run": 3, "it": 295, "evaluations": 64750, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937245.3207567}
+{"type": "progres", "t": 1.2736608982086182, "run": 3, "it": 500, "evaluations": 75000, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937245.502612}
+{"type": "run", "run": 3, "obj": 18.3, "temps": 0.43233680725097656, "horloge": 1796937245.503609}
+{"type": "progres", "t": 1.524601936340332, "run": 4, "it": 303, "evaluations": 90150, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937245.7535532}
+{"type": "progres", "t": 1.6881449222564697, "run": 4, "it": 500, "evaluations": 100000, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937245.9170961}
+{"type": "run", "run": 4, "obj": 18.3, "temps": 0.4144866466522217, "horloge": 1796937245.9180956}
+{"type": "progres", "t": 1.9391448497772217, "run": 5, "it": 301, "evaluations": 115050, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937246.168096}
+{"type": "progres", "t": 2.104192018508911, "run": 5, "it": 500, "evaluations": 125000, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937246.3331432}
+{"type": "run", "run": 5, "obj": 18.3, "temps": 0.41504764556884766, "horloge": 1796937246.3331432}
+{"type": "progres", "t": 2.3548197746276855, "run": 6, "it": 291, "evaluations": 139550, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937246.583771}
+{"type": "progres", "t": 2.5287466049194336, "run": 6, "it": 500, "evaluations": 150000, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937246.7576978}
+{"type": "run", "run": 6, "obj": 18.3, "temps": 0.42455458641052246, "horloge": 1796937246.7576978}
+{"type": "progres", "t": 2.7789974212646484, "run": 7, "it": 303, "evaluations": 165150, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937247.0079486}
+{"type": "progres", "t": 2.943488121032715, "run": 7, "it": 500, "evaluations": 175000, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937247.1724393}
+{"type": "run", "run": 7, "obj": 18.3, "temps": 0.41474151611328125, "horloge": 1796937247.1724393}
+{"type": "progres", "t": 3.193542718887329, "run": 8, "it": 290, "evaluations": 189500, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937247.422494}
+{"type": "progres", "t": 3.3711650371551514, "run": 8, "it": 500, "evaluations": 200000, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937247.6001163}
+{"type": "run", "run": 8, "obj": 18.3, "temps": 0.4276769161224365, "horloge": 1796937247.6001163}
+{"type": "progres", "t": 3.621577262878418, "run": 9, "it": 283, "evaluations": 214150, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937247.8505285}
+{"type": "progres", "t": 3.806501626968384, "run": 9, "it": 500, "evaluations": 225000, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937248.0354528}
+{"type": "run", "run": 9, "obj": 18.3, "temps": 0.4353365898132324, "horloge": 1796937248.0354528}
+{"type": "progres", "t": 4.057338714599609, "run": 10, "it": 293, "evaluations": 239650, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937248.28629}
+{"type": "progres", "t": 4.255511045455933, "run": 10, "it": 500, "evaluations": 250000, "obj": 18.3, "obj_run": 18.3, "horloge": 1796937248.4844623}
+{"type": "run", "run": 10, "obj": 18.3, "temps": 0.44900941848754883, "horloge": 1796937248.4844623}
+{"type": "fin", "statut": "termin\u00e9", "obj": 18.3, "moyenne": 18.3, "pire": 18.3, "ecart_type": 0.0, "valeurs": [18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3, 18.3], "temps": 4.255511045455933, "temps_run": 0.4250581979751587, "robots": [[3, 0, 7], [4, 6]], "ordre": [3, 4, 0, 7, 6], "trajets": [{"robot": 0, "rang": 0, "pod": 3, "prise": 1.5, "arrivee": 4.5}, {"robot": 0, "rang": 1, "pod": 0, "prise": 7.0, "arrivee": 12.0}, {"robot": 0, "rang": 2, "pod": 7, "prise": 13.5, "arrivee": 16.5}, {"robot": 1, "rang": 0, "pod": 4, "prise": 2.5, "arrivee": 7.5}, {"robot": 1, "rang": 1, "pod": 6, "prise": 11.0, "arrivee": 18.0}], "picking": [{"pod": 3, "arrivee": 4.5, "debut": 4.5, "fin": 8.4, "articles": 13}, {"pod": 4, "arrivee": 7.5, "debut": 8.4, "fin": 11.4, "articles": 10}, {"pod": 0, "arrivee": 12.0, "debut": 12.0, "fin": 15.6, "articles": 12}, {"pod": 7, "arrivee": 16.5, "debut": 16.5, "fin": 17.7, "articles": 4}, {"pod": 6, "arrivee": 18.0, "debut": 18.0, "fin": 18.3, "articles": 1}], "horloge": 1796937248.4844623}

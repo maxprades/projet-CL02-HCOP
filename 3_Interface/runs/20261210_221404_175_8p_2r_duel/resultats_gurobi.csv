@@ -1,0 +1,2 @@
+﻿date;instance;variables;contraintes;makespan;borne_inf;gap_%;temps_s;noeuds;statut;gurobi
+10/12/2026 22:14;8p_2r;1417;1483;18,3;18,3;0,0;3,31;7496;optimal;14.0.0

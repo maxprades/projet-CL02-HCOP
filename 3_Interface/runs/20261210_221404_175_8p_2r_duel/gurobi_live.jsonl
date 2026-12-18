@@ -1,0 +1,21 @@
+{"type": "debut", "variables": 1417, "contraintes": 1483, "horloge": 1796937249.707781}
+{"type": "progres", "t": 0.03900003433227539, "obj": null, "borne": 9.0, "noeuds": 0.0, "horloge": 1796937249.7467844}
+{"type": "solution", "t": 0.05900001525878906, "obj": 34.49999999999998, "borne": 9.0, "robots": [[7, 6, 4], [0, 3]], "ordre": [4, 6, 3, 7, 0], "horloge": 1796937249.7667894}
+{"type": "solution", "t": 0.06200003623962402, "obj": 31.49999999999999, "borne": 9.0, "robots": [[4, 7], [0, 3, 6]], "ordre": [4, 6, 3, 7, 0], "horloge": 1796937249.769789}
+{"type": "solution", "t": 0.1659998893737793, "obj": 28.49999999999827, "borne": 9.0, "robots": [[7, 0, 6], [3, 4, 2]], "ordre": [0, 7, 3, 2, 4, 6], "horloge": 1796937249.8733165}
+{"type": "solution", "t": 0.17799997329711914, "obj": 27.599999999999685, "borne": 9.0, "robots": [[4, 7], [0, 3, 6]], "ordre": [4, 7, 3, 6, 0], "horloge": 1796937249.8854904}
+{"type": "solution", "t": 0.1960000991821289, "obj": 25.5, "borne": 9.0, "robots": [[4, 7], [0, 3, 6]], "ordre": [4, 7, 3, 6, 0], "horloge": 1796937249.9034889}
+{"type": "solution", "t": 0.21799993515014648, "obj": 25.199999999999978, "borne": 9.0, "robots": [[4, 0, 3], [7, 6]], "ordre": [4, 6, 3, 7, 0], "horloge": 1796937249.925489}
+{"type": "solution", "t": 0.2630000114440918, "obj": 24.9, "borne": 9.0, "robots": [[4, 0, 7], [3, 6]], "ordre": [4, 6, 3, 7, 0], "horloge": 1796937249.9704907}
+{"type": "solution", "t": 0.2630000114440918, "obj": 24.0, "borne": 9.0, "robots": [[4, 0, 7], [3, 6]], "ordre": [4, 6, 3, 7, 0], "horloge": 1796937249.9704907}
+{"type": "solution", "t": 0.37599992752075195, "obj": 21.6, "borne": 9.0, "robots": [[4, 0, 7], [3, 6]], "ordre": [4, 3, 0, 7, 6], "horloge": 1796937250.0830412}
+{"type": "solution", "t": 0.4049999713897705, "obj": 21.0, "borne": 9.0, "robots": [[4, 0, 7], [3, 6]], "ordre": [4, 3, 0, 7, 6], "horloge": 1796937250.1120408}
+{"type": "solution", "t": 0.4070000648498535, "obj": 19.5, "borne": 9.0, "robots": [[3, 0, 7], [4, 6]], "ordre": [4, 3, 0, 7, 6], "horloge": 1796937250.1140404}
+{"type": "solution", "t": 0.4779999256134033, "obj": 18.3, "borne": 9.0, "robots": [[3, 0, 7], [4, 6]], "ordre": [3, 4, 0, 7, 6], "horloge": 1796937250.1855488}
+{"type": "progres", "t": 0.5669999122619629, "obj": 18.3, "borne": 9.0, "noeuds": 478.0, "horloge": 1796937250.2746542}
+{"type": "progres", "t": 1.0750000476837158, "obj": 18.3, "borne": 9.0, "noeuds": 2853.0, "horloge": 1796937250.7824442}
+{"type": "progres", "t": 1.5789999961853027, "obj": 18.3, "borne": 9.0, "noeuds": 2872.0, "horloge": 1796937251.2860377}
+{"type": "progres", "t": 2.109999895095825, "obj": 18.3, "borne": 9.0, "noeuds": 3434.0, "horloge": 1796937251.817341}
+{"type": "progres", "t": 2.628000020980835, "obj": 18.3, "borne": 9.0, "noeuds": 4156.0, "horloge": 1796937252.3359325}
+{"type": "progres", "t": 3.1700000762939453, "obj": 18.3, "borne": 12.0, "noeuds": 6461.0, "horloge": 1796937252.8773568}
+{"type": "fin", "statut": "optimal", "temps": 3.313999891281128, "borne": 18.3, "noeuds": 7496.0, "obj": 18.3, "gap": 0.0, "trajets": [{"robot": 0, "rang": 0, "pod": 3, "prise": 1.5, "arrivee": 4.5}, {"robot": 0, "rang": 1, "pod": 0, "prise": 7.0, "arrivee": 12.0}, {"robot": 0, "rang": 2, "pod": 7, "prise": 13.5, "arrivee": 16.5}, {"robot": 1, "rang": 0, "pod": 4, "prise": 2.5, "arrivee": 7.5}, {"robot": 1, "rang": 1, "pod": 6, "prise": 11.0, "arrivee": 18.0}], "picking": [{"pod": 3, "arrivee": 4.5, "debut": 4.5, "fin": 8.1, "articles": 12}, {"pod": 4, "arrivee": 7.5, "debut": 8.1, "fin": 10.799999999999999, "articles": 9}, {"pod": 0, "arrivee": 12.0, "debut": 12.0, "fin": 15.899999999999999, "articles": 13}, {"pod": 7, "arrivee": 16.5, "debut": 16.5, "fin": 18.0, "articles": 5}, {"pod": 6, "arrivee": 18.0, "debut": 18.0, "fin": 18.3, "articles": 1}], "horloge": 1796937253.0300686}

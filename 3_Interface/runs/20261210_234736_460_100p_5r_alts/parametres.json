@@ -1,0 +1,14 @@
+{
+  "instance": "100p_5r",
+  "mode": "alts",
+  "params": {
+    "temps_gurobi": 3600,
+    "runs": 10,
+    "iter_ext": 500,
+    "iter_int": 50,
+    "d_min": 4,
+    "d_max": 20,
+    "P": 0.1,
+    "rho": 0.5
+  }
+}
